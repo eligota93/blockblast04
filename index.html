@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Block Blast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">⬛</span>
+        <h1>Block Blast</h1>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Score</div>
+          <div id="score" class="value">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Best</div>
+          <div id="best" class="value">0</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btn-new" class="btn" aria-label="New Game">↻</button>
+        <button id="btn-mute" class="btn" aria-label="Toggle Sound">🔊</button>
+        <button id="btn-full" class="btn" aria-label="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <section class="playfield">
+      <div id="board" class="board" aria-label="9 by 9 game board" role="grid"></div>
+      <div id="overlay" class="overlay" aria-hidden="true"></div>
+    </section>
+
+    <footer class="tray">
+      <div class="tray-title">Pieces</div>
+      <div id="pieces" class="pieces" aria-label="Available pieces to place"></div>
+      <div class="tip">Drag a piece onto the board. Clear full rows, columns, or 3×3 boxes to score combos!</div>
+    </footer>
+  </main>
+
+  <div id="modal-gameover" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
+    <div class="modal-card">
+      <h2 id="go-title">Game Over</h2>
+      <p id="go-sub">No valid moves left.</p>
+      <div class="modal-actions">
+        <button id="btn-restart" class="btn primary">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility live region -->
+  <div id="aria-live" class="sr-only" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
